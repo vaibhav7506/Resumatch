@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Keep the existing PDF extraction and OCR stack available on Vercel Container Runtime.
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y poppler-utils tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+
+# Vercel Container Runtime routes HTTP traffic to port 80 by default (or $PORT if configured).
+EXPOSE 80
+
+CMD ["sh", "-c", "python -m app.db.init_db && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-80}"]
