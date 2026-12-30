@@ -1,0 +1,412 @@
+{
+  "metadata": {
+    "dataset_name": "resumatch_synthetic_rag_eval_v1",
+    "version": "1.0.0",
+    "synthetic": true,
+    "self_labeled": true,
+    "pii_notice": "All names, emails (@example.com), phone numbers (555-01xx), street addresses, companies, and metrics are 100% synthetic placeholders. No real third-party personal data is included. Contact lines intentionally include synthetic PII so app.core.guardrails.sanitize_input redaction is exercised before chunking and embedding.",
+    "label_caveat": "Ground-truth relevant_doc_ids and evidence_substring anchors were self-labeled by the author during dataset construction. Please review and adjust labels before treating benchmark scores as production KPIs.",
+    "corpus_count": 12,
+    "query_count": 36
+  },
+  "documents": [
+    {
+      "document_id": "res_01_sr_backend_py",
+      "document_type": "resume",
+      "persona": "Senior Python Backend Engineer (7 yrs)",
+      "text": "Alex Rivera\n410 Pine Street, Seattle, WA | alex.rivera@example.com | (206) 555-0142\n\nSUMMARY\nSenior Backend Engineer with 7 years of experience designing high-throughput Python APIs, distributed event pipelines, and multi-region PostgreSQL platforms. Comfortable mentoring mid-level engineers, leading architecture reviews, and running on-call rotations for customer-facing SaaS products.\n\nEXPERIENCE\nSenior Backend Engineer | Northstar Ledger | 2022 - Present\n- Architected FastAPI microservices handling 18,000 requests/sec across three AWS regions with strict p99 SLOs and automated failover.\n- Reduced p99 checkout API latency from 420 ms to 95 ms via Redis read-through caching and targeted PostgreSQL composite indexing.\n- Designed idempotent Kafka consumer groups for settlement ledger events, eliminating duplicate billing writes during broker rebalances.\n- Mentored a squad of 4 backend engineers through RFC design reviews, zero-downtime schema migrations, and load-test readiness drills.\n\nBackend Engineer | Harbor Cloud Systems | 2019 - 2022\n- Migrated a legacy Flask monolith into containerized FastAPI services deployed on Kubernetes with horizontal pod autoscaling.\n- Implemented cursor-based pagination and connection pooling with psycopg3 and PgBouncer, cutting peak database CPU usage by 38%.\n- Built webhook delivery workers with exponential backoff, dead-letter queues, and structured JSON tracing for enterprise tenants.\n\nPROJECTS\nQuotaGuard Rate Limiter\n- Open-source distributed token-bucket middleware for FastAPI backed by Redis Lua scripts supporting per-tenant burst windows.\n\nSKILLS\nPython, FastAPI, Flask, PostgreSQL, PgBouncer, Redis, Apache Kafka, Docker, Kubernetes, AWS, psycopg3, OpenTelemetry, REST, gRPC\n\nEDUCATION\nB.S. Computer Science | Pacific State University | 2018\n\nCERTIFICATIONS\nAWS Certified Solutions Architect - Associate"
+    },
+    {
+      "document_id": "res_02_jr_backend_py",
+      "document_type": "resume",
+      "persona": "Junior Python Backend Developer (1.5 yrs - seniority distractor for res_01)",
+      "text": "Samira Chen\n218 Cedar Avenue, Austin, TX | samira.chen@example.com | (512) 555-0188\n\nSUMMARY\nEarly-career Backend Developer with 1.5 years of experience building REST endpoints in Python and FastAPI with PostgreSQL and Docker. Eager to deepen distributed systems skills and grow into ownership of production caching and messaging services.\n\nEXPERIENCE\nJunior Backend Developer | BrightPath Learning | 2025 - Present\n- Implemented CRUD REST endpoints using FastAPI, Pydantic, and SQLAlchemy backed by a single-region PostgreSQL database for course enrollments.\n- Containerized local development services with Docker Compose and maintained unit tests in pytest for user profile endpoints.\n- Assisted senior engineers with Redis session-storage bug fixes and documented OpenAPI request schemas for mobile developers.\n- Participated in weekly sprint planning and bug triage; paired with mentors on query optimization using EXPLAIN ANALYZE.\n\nSoftware Engineering Intern | BrightPath Learning | Summer 2024\n- Built an internal Python CLI script to seed synthetic course records into staging PostgreSQL tables.\n- Fixed CSV export formatting regressions and updated developer onboarding markdown guides.\n\nPROJECTS\nStudyTrack API\n- Personal FastAPI and PostgreSQL backend deployed on a free container tier with JWT login, Alembic migrations, and basic Docker builds.\n- Drafted a Kafka learning prototype using a single local broker to publish and print mock JSON messages.\n\nSKILLS\nPython, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, Docker, Docker Compose, Git, pytest, REST APIs, Basic Redis, Alembic\n\nEDUCATION\nB.S. Software Engineering | Lone Star Technical College | 2024"
+    },
+    {
+      "document_id": "res_03_sr_backend_java",
+      "document_type": "resume",
+      "persona": "Senior Java Backend Engineer (8 yrs - stack distractor for res_01)",
+      "text": "Daniel Okafor\n890 Elm Road, Chicago, IL | daniel.okafor@example.com | (312) 555-0194\n\nSUMMARY\nStaff-track Java Backend Engineer with 8 years of experience delivering resilient Spring Boot microservices, high-volume Apache Kafka event streams, and transactional PostgreSQL ledgers in regulated fintech environments.\n\nEXPERIENCE\nSenior Software Engineer | Heartland Clearing | 2021 - Present\n- Led decomposition of a monolithic J2EE settlement platform into 14 Spring Boot 3 microservices communicating via Kafka and gRPC.\n- Tuned JVM G1 garbage collection and HikariCP PostgreSQL connection pools to sustain 24,000 TPS at sub-60 ms p95 latency.\n- Implemented transactional outbox pattern with Debezium CDC so ledger commits publish exactly-once downstream Kafka audit events.\n- Mentored 5 JVM engineers on hexagonal architecture, contract testing, and blue-green Kubernetes rollouts.\n\nBackend Engineer | Lakefront Commerce | 2018 - 2021\n- Built Spring WebFlux order-fulfillment APIs integrating payment gateways with Resilience4j circuit breakers and retry budgets.\n- Maintained multi-tenant PostgreSQL schemas and Redis caching layers for catalog pricing lookups during peak holiday traffic.\n- Automated Maven/Gradle CI pipelines and Helm chart releases across staging and production clusters.\n\nPROJECTS\nOutboxBench\n- Benchmark harness comparing Kafka producer acks, batch sizes, and PostgreSQL WAL throughput using Java virtual threads.\n\nSKILLS\nJava 21, Spring Boot, Spring WebFlux, Apache Kafka, Debezium CDC, PostgreSQL, Redis, Kubernetes, Helm, Docker, gRPC, Resilience4j, Maven\n\nEDUCATION\nM.S. Computer Science | Midwest Polytechnic Institute | 2018"
+    },
+    {
+      "document_id": "res_04_ml_rag_eng",
+      "document_type": "resume",
+      "persona": "Applied AI / RAG Engineer (4 yrs)",
+      "text": "Priya Nair\n552 Maple Lane, San Jose, CA | priya.nair@example.com | (408) 555-0123\n\nSUMMARY\nApplied AI Engineer with 4 years of experience building production Retrieval-Augmented Generation (RAG) pipelines, LangGraph multi-step agent workflows, pgvector semantic search backends, and offline retrieval evaluation harnesses.\n\nEXPERIENCE\nApplied AI Engineer | ClearCite Labs | 2023 - Present\n- Designed a multi-step LangGraph pipeline (parse -> retrieve -> score -> cite) with Server-Sent Events streaming to React clients.\n- Migrated document ingestion from flat sliding-window chunks to heading-aware semantic sections, lifting Recall@3 from 0.64 to 0.86.\n- Built a PostgreSQL pgvector IVFFlat retrieval layer with SHA-256 content-hash embedding caching, cutting re-ingestion embedding API spend by 62%.\n- Added regex-based PII redaction and prompt-injection flagging guardrails upstream of embedding and LLM calls.\n\nMachine Learning Engineer | Verve Analytics | 2021 - 2023\n- Evaluated dense bi-encoder models (bge-small, MiniLM, Voyage) with NDCG, MRR, and p95 CPU latency budgets on domain Q&A benchmarks.\n- Fine-tuned cross-encoder rerankers on curated hard-negative query pairs to suppress keyword-overlap false positives.\n- Served FastAPI inference endpoints backed by batch embedding queues and structured hallucination checks against source spans.\n\nPROJECTS\nEvalHarness Lite\n- Lightweight Python framework running reproducible 2x2 chunker-by-embedder ablations and emitting per-query failure diffs in JSON.\n\nSKILLS\nPython, LangGraph, FastAPI, PostgreSQL, pgvector, RAG, Sentence-Transformers, Hugging Face, Voyage AI, Groq, Evaluation (Recall@K, MRR, NDCG), PII Guardrails, SSE\n\nEDUCATION\nM.S. Data Science | Bayview University | 2021"
+    },
+    {
+      "document_id": "res_05_ml_cv_eng",
+      "document_type": "resume",
+      "persona": "Computer Vision & OCR ML Engineer (5 yrs - ML/PDF distractor for res_04)",
+      "text": "Kenji Takahashi\n741 Birch Street, Denver, CO | kenji.takahashi@example.com | (303) 555-0167\n\nSUMMARY\nMachine Learning Engineer focused on computer vision, document layout analysis, and high-throughput OCR pipelines. Five years taking PyTorch object-detection and scanned-PDF extraction models from dataset curation to Triton GPU serving.\n\nEXPERIENCE\nSenior CV Engineer | ScanBridge Systems | 2022 - Present\n- Built hybrid PDF extraction combining native text-layer parsing with automatic Tesseract OCR fallback triggered by low character density.\n- Trained LayoutLMv3 and YOLOv8 table-detection models in PyTorch, improving scanned invoice field extraction F1 from 0.78 to 0.93.\n- Quantized vision backbones to ONNX/TensorRT and served batched inference via NVIDIA Triton, reducing per-page GPU cost by 41%.\n- Managed active-learning annotation queues for skewed, faxed, and handwritten multi-page forms.\n\nML Engineer | Mesa Imaging | 2020 - 2022\n- Implemented OpenCV deskewing, adaptive binarization, and noise-removal preprocessing stages for mobile receipt capture.\n- Deployed FastAPI image-upload microservices wrapping poppler rasterization and worker queues for asynchronous batch jobs.\n- Built regression dashboards tracking character error rate (CER) and word error rate (WER) across printer resolutions.\n\nPROJECTS\nDocGrid Extractor\n- Open-source bounding-box postprocessor that reconstructs multi-column reading order from noisy OCR word tokens.\n\nSKILLS\nPython, PyTorch, OpenCV, Tesseract OCR, poppler, pdfplumber, LayoutLMv3, YOLOv8, ONNX, TensorRT, Triton Inference Server, FastAPI, Docker\n\nEDUCATION\nM.S. Electrical and Computer Engineering | Front Range University | 2020"
+    },
+    {
+      "document_id": "res_06_data_eng",
+      "document_type": "resume",
+      "persona": "Senior Data Engineer (6 yrs)",
+      "text": "Elena Morales\n305 Oak Avenue, Boston, MA | elena.morales@example.com | (617) 555-0155\n\nSUMMARY\nSenior Data Engineer with 6 years of experience architecting reliable batch and streaming lakehouse pipelines using Apache Airflow, dbt, Snowflake, Spark, and Kafka. Strong track record enforcing data contracts and SLA-backed warehouse modeling.\n\nEXPERIENCE\nSenior Data Engineer | Harborline Retail | 2022 - Present\n- Owned dimensional star-schema modeling in Snowflake with 180+ incremental dbt models, reducing daily warehouse compute spend by 29%.\n- Built PySpark and Kafka structured-streaming ingestion jobs normalizing clickstream and inventory events into Apache Iceberg tables.\n- Orchestrated SLA-monitored DAGs in Apache Airflow with automated Great Expectations freshness and schema-drift circuit breakers.\n- Partnered with analytics engineers on lineage documentation and backfill automation across 4 TB of historical orders.\n\nData Engineer | Beacon Logistics | 2019 - 2022\n- Replaced fragile cron Python ETL scripts with idempotent Airflow pipelines syncing PostgreSQL replicas into Redshift.\n- Wrote window-function SQL optimizations that shortened nightly financial reconciliation runs from 3.5 hours to 34 minutes.\n- Provisioned Terraform modules for S3 staging buckets, IAM roles, and automated partition pruning.\n\nPROJECTS\nContractLint\n- CLI tool validating YAML dbt schema contracts against upstream JSON event fixtures inside pull-request checks.\n\nSKILLS\nSQL, Python, dbt, Snowflake, Apache Airflow, PySpark, Apache Kafka, Apache Iceberg, Redshift, Great Expectations, PostgreSQL, Terraform, Docker\n\nEDUCATION\nB.S. Information Systems | Charles River University | 2019"
+    },
+    {
+      "document_id": "res_07_frontend_react",
+      "document_type": "resume",
+      "persona": "Senior Frontend Engineer (6 yrs)",
+      "text": "Jordan Ellis\n192 Spruce Lane, Portland, OR | jordan.ellis@example.com | (503) 555-0171\n\nSUMMARY\nSenior Frontend Engineer with 6 years of experience building accessible, low-latency React and TypeScript web applications, real-time Server-Sent Events (SSE) streaming interfaces, and Vite-bundled design systems.\n\nEXPERIENCE\nSenior Frontend Engineer | SignalDesk UI | 2022 - Present\n- Built a real-time Server-Sent Events (SSE) streaming workbench in React 18 and TypeScript that renders progressive pipeline node states without layout jitter.\n- Migrated a slow webpack SPA to Vite and code-split route chunks, cutting cold bundle size by 46% and Largest Contentful Paint from 3.4 s to 1.6 s.\n- Led WCAG 2.1 AA accessibility remediation across 35 interactive form, modal, and keyboard-navigation components.\n- Authored shared CSS design tokens, Storybook documentation, and visual regression snapshots using Vitest and Testing Library.\n\nFrontend Engineer | Cascade Media | 2019 - 2022\n- Developed responsive drag-and-drop dashboard builders with React, Zustand, and optimistic mutation caching via TanStack Query.\n- Built PDF preview and side-by-side annotation viewers using pdf.js canvas rendering and virtualized lists for 100-page reports.\n- Collaborated closely with backend engineers on REST error envelopes, CORS headers, and client retry UX for flaky mobile networks.\n\nPROJECTS\nStreamCard Kit\n- Zero-dependency React hook and timeline component for consuming POST-based SSE streams via ReadableStream and AbortController.\n\nSKILLS\nReact, TypeScript, JavaScript, Vite, CSS3, HTML5, TanStack Query, Zustand, SSE Streaming, WCAG Accessibility, Vitest, Testing Library, Storybook, pdf.js\n\nEDUCATION\nB.A. Human-Computer Interaction | Willamette College | 2019"
+    },
+    {
+      "document_id": "res_08_fullstack_node",
+      "document_type": "resume",
+      "persona": "Full-Stack Node/React Engineer (4 yrs - distractor for res_01 & res_07)",
+      "text": "Marcus Grant\n644 Walnut Street, Atlanta, GA | marcus.grant@example.com | (404) 555-0136\n\nSUMMARY\nFull-Stack Software Engineer with 4 years of experience delivering SaaS features end-to-end across Node.js, TypeScript, GraphQL, React, and PostgreSQL. Comfortable owning schema migrations, API integrations, and customer-facing UI polish.\n\nEXPERIENCE\nFull-Stack Engineer | FieldPulse HQ | 2022 - Present\n- Built a federated Apollo GraphQL API in Node.js and Express backed by PostgreSQL, Prisma ORM, and Redis pub/sub for live crew dispatch updates.\n- Shipped React scheduling calendars and billing dashboards with strict TypeScript contracts generated from GraphQL schemas.\n- Integrated Stripe webhook billing reconciliation, idempotent invoice retries, and role-based workspace permissions.\n- Reduced average ticket-board load time by 52% through GraphQL dataloader batching and composite PostgreSQL indexes.\n\nSoftware Developer | PeachTree Apps | 2021 - 2022\n- Maintained React and Next.js marketing portals plus Express REST endpoints for lead capture and email notifications.\n- Containerized staging previews with Docker and added GitHub Actions lint, type-check, and build workflows.\n\nPROJECTS\nWebhookEcho\n- Local Node.js inspector for replaying signed webhook payloads against localhost APIs with latency diffs.\n\nSKILLS\nTypeScript, JavaScript, Node.js, Express, React, Next.js, GraphQL, Apollo, PostgreSQL, Prisma, Redis, Stripe API, Docker, GitHub Actions\n\nEDUCATION\nB.S. Computer Science | Piedmont State University | 2021"
+    },
+    {
+      "document_id": "res_09_devops_sre",
+      "document_type": "resume",
+      "persona": "Platform / SRE Engineer (6 yrs)",
+      "text": "Hannah Lindqvist\n927 Aspen Road, Minneapolis, MN | hannah.lindqvist@example.com | (612) 555-0119\n\nSUMMARY\nPlatform & Site Reliability Engineer with 6 years of experience automating multi-account AWS infrastructure with Terraform, hardening production Kubernetes clusters, and building Prometheus/Grafana observability with clear SLO burn alerts.\n\nEXPERIENCE\nSenior SRE | Northbeam Cloud | 2022 - Present\n- Managed 6 production AWS EKS clusters using Terraform, Karpenter autoscaling, and ArgoCD GitOps, achieving 99.97% annual uptime.\n- Built golden-path GitHub Actions CI/CD templates with container vulnerability scanning (Trivy), SBOM generation, and automated rollback gates.\n- Implemented OpenTelemetry collectors routing traces, logs, and metrics into Grafana Tempo, Loki, and Prometheus with multi-window SLO alerting.\n- Ran quarterly chaos-engineering failover game days, cutting mean time to recovery (MTTR) from 42 minutes to 11 minutes.\n\nDevOps Engineer | TwinCity FinTech | 2019 - 2022\n- Migrated stateful PostgreSQL backups and point-in-time recovery automation to encrypted S3 cross-region replication.\n- Reduced Docker multi-stage image sizes by 68% and cut cold CI build duration from 14 minutes to 4 minutes via remote layer caching.\n- Configured Nginx ingress TLS rotation, external-secrets operator, and zero-trust VPC peering policies.\n\nPROJECTS\nBurnAlert Pack\n- Open-source collection of Prometheus recording rules and Terraform dashboards for FastAPI p95 latency and error-budget monitoring.\n\nSKILLS\nKubernetes, AWS EKS, Terraform, ArgoCD, GitHub Actions, Docker, Prometheus, Grafana, OpenTelemetry, Trivy, Linux, Bash, Python, Nginx, PostgreSQL Ops\n\nEDUCATION\nB.S. Network Engineering | Great Lakes Institute of Technology | 2019\n\nCERTIFICATIONS\nCertified Kubernetes Administrator (CKA)"
+    },
+    {
+      "document_id": "res_10_sec_eng",
+      "document_type": "resume",
+      "persona": "Application Security Engineer (5 yrs)",
+      "text": "Devon Brooks\n115 Willow Avenue, Raleigh, NC | devon.brooks@example.com | (919) 555-0148\n\nSUMMARY\nApplication Security Engineer with 5 years of experience conducting threat modeling, OAuth2/JWT authorization audits, PII data-loss prevention, and adversarial LLM prompt-injection testing for regulated web applications.\n\nEXPERIENCE\nSenior AppSec Engineer | ShieldLine Health | 2022 - Present\n- Designed pre-ingestion PII detection and redaction pipelines covering HIPAA identifiers, emails, phone numbers, and free-text clinical notes before vector indexing.\n- Led red-team evaluations against internal RAG chatbots to detect indirect prompt injection, cross-tenant data leakage, and system-prompt extraction.\n- Hardened FastAPI and Node.js services with strict OAuth2 PKCE flows, scoped JWT rotation, CORS allowlists, and automated dependency advisories.\n- Triaged 200+ SAST/DAST findings (Semgrep, Burp Suite, ZAP), cutting critical production backlog by 84% in two quarters.\n\nSecurity Engineer | Tarheel Payments | 2020 - 2022\n- Conducted manual penetration tests on payment REST APIs, uncovering broken object-level authorization (BOLA) and webhook replay gaps.\n- Integrated secret-scanning pre-commit hooks and history scrubbing remediation using git-filter-repo to eliminate leaked API tokens.\n- Authored secure-coding playbooks and threat-modeling templates for engineering system design reviews.\n\nPROJECTS\nPromptProbe\n- Automated pytest suite sending benign-boundary and adversarial prompt-injection payloads to verify strict role separation and guardrail alerts.\n\nSKILLS\nApplication Security, Threat Modeling, OWASP Top 10, PII Redaction, LLM Red-Teaming, Prompt Injection Defense, OAuth2, JWT, Semgrep, Burp Suite, Python, git-filter-repo\n\nEDUCATION\nB.S. Cybersecurity | Piedmont Tech | 2020\n\nCERTIFICATIONS\nOSCP (Offensive Security Certified Professional)"
+    },
+    {
+      "document_id": "res_11_data_analyst",
+      "document_type": "resume",
+      "persona": "Product Data Analyst (3 yrs - SQL/Python distractor for res_06)",
+      "text": "Chloe Park\n483 Chestnut Street, Seattle, WA | chloe.park@example.com | (206) 555-0162\n\nSUMMARY\nProduct Data Analyst with 3 years of experience turning behavioral event data into pricing and retention decisions using advanced SQL, Python (pandas/scipy), Looker, Tableau, and rigorous A/B experimentation.\n\nEXPERIENCE\nProduct Data Analyst | SoundWave Music | 2023 - Present\n- Designed and analyzed 40+ randomized A/B experiments covering onboarding funnels and subscription tiers, applying CUPED variance reduction to shorten test windows.\n- Built executive Looker and Tableau dashboards tracking weekly retention cohorts, activation curves, and churn-risk segments from Snowflake views.\n- Partnered with product managers to define north-star KPI trees and guard against p-hacking or sample-ratio mismatches (SRM).\n- Automated recurring cohort SQL reports and anomaly alerts delivered weekly to growth leads.\n\nJunior Business Analyst | Puget Commerce | 2022 - 2023\n- Wrote ad-hoc PostgreSQL and Excel Power Query reports answering inventory markdown and campaign attribution questions.\n- Cleaned survey CSV exports in Python pandas and presented quarterly insight decks to merchandising directors.\n\nPROJECTS\nFunnelSim\n- Streamlit notebook demonstrating statistical power calculations, minimum detectable effect, and sequential testing trade-offs.\n\nSKILLS\nSQL, Python, pandas, scipy, A/B Testing, CUPED, Looker, Tableau, Power BI, Cohort Analysis, Snowflake (consumer), Statistics, Excel\n\nEDUCATION\nB.S. Statistics | Evergreen State University | 2022"
+    },
+    {
+      "document_id": "res_12_qa_sdet",
+      "document_type": "resume",
+      "persona": "Senior SDET / QA Automation Engineer (5 yrs)",
+      "text": "Ravi Kulkarni\n708 Hickory Drive, San Diego, CA | ravi.kulkarni@example.com | (619) 555-0177\n\nSUMMARY\nSenior SDET with 5 years of experience engineering reliable Playwright end-to-end suites, Python API contract tests, transactional database test doubles, and k6 load-testing pipelines integrated directly into CI/CD.\n\nEXPERIENCE\nSenior QA Automation Engineer | HarborTest Systems | 2022 - Present\n- Architected cross-browser Playwright E2E regression suites with isolated fixtures and trace artifacts, cutting release hotfix rollbacks by 61%.\n- Built k6 performance load scripts simulating 5,000 concurrent virtual users to uncover connection-pool exhaustion before peak launches.\n- Maintained FastAPI and REST contract verification suites in pytest using transactional storage doubles and OpenAPI schema assertions.\n- Eliminated flaky CI tests by replacing arbitrary sleeps with deterministic network-intercept waits and automatic quarantine tagging.\n\nQA Engineer | Pacific MedSoft | 2020 - 2022\n- Automated smoke-test checks for PDF upload, idempotent retry endpoints, and error-status contracts (404, 409, 422, 502) in GitHub Actions.\n- Developed synthetic fixture generators ensuring zero real patient records ever entered staging or automated test runs.\n- Coordinated release sign-off checklists and defect triage across frontend, backend, and SRE squads.\n\nPROJECTS\nRetryFuzz\n- Small pytest plugin that replays HTTP POST mutations concurrently to verify idempotency and duplicate-submission safety.\n\nSKILLS\nPlaywright, pytest, Python, k6 Load Testing, API Contract Testing, OpenAPI, FastAPI TestClient, GitHub Actions, Selenium, Postman, SQL, Test Fixtures\n\nEDUCATION\nB.S. Computer Engineering | Coastal Polytechnic University | 2020"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q01",
+      "query": "Senior Python API engineer who significantly lowered tail latency with caching and database indexing",
+      "relevant_doc_ids": ["res_01_sr_backend_py"],
+      "evidence_substring": "420 ms to 95 ms via Redis read-through caching",
+      "evidence_section": "EXPERIENCE",
+      "category": "seniority_and_metric",
+      "distractor_notes": "res_02_jr_backend_py shares Python/FastAPI/PostgreSQL/Redis; res_03_sr_backend_java has PostgreSQL/Redis/p95 latency."
+    },
+    {
+      "query_id": "q02",
+      "query": "Preventing duplicate payment or billing records when distributed event consumers restart or rebalance",
+      "relevant_doc_ids": ["res_01_sr_backend_py"],
+      "evidence_substring": "idempotent Kafka consumer groups",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_stack",
+      "distractor_notes": "res_03_sr_backend_java mentions exactly-once Kafka ledger commits; res_08_fullstack_node mentions idempotent invoice retries."
+    },
+    {
+      "query_id": "q03",
+      "query": "Building custom API throttling middleware backed by Redis to enforce per-customer burst limits",
+      "relevant_doc_ids": ["res_01_sr_backend_py"],
+      "evidence_substring": "Redis Lua scripts",
+      "evidence_section": "PROJECTS",
+      "category": "deep_section_project",
+      "distractor_notes": "Buried in PROJECTS section near end of resume; tests chunk boundary integrity and semantic recall."
+    },
+    {
+      "query_id": "q04",
+      "query": "Junior backend developer with under two years of experience writing CRUD APIs in Python",
+      "relevant_doc_ids": ["res_02_jr_backend_py"],
+      "evidence_substring": "CRUD REST endpoints using FastAPI, Pydantic, and SQLAlchemy",
+      "evidence_section": "EXPERIENCE",
+      "category": "seniority_and_metric",
+      "distractor_notes": "res_01_sr_backend_py is a senior FastAPI engineer; query explicitly wants junior/early-career CRUD APIs."
+    },
+    {
+      "query_id": "q05",
+      "query": "Intern or early-career engineer who wrote scripts to populate test data in staging databases",
+      "relevant_doc_ids": ["res_02_jr_backend_py"],
+      "evidence_substring": "seed synthetic course records into staging PostgreSQL",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "res_12_qa_sdet mentions synthetic fixture generators for staging runs."
+    },
+    {
+      "query_id": "q06",
+      "query": "Developer who built a personal FastAPI backend with database migrations and token-based authentication",
+      "relevant_doc_ids": ["res_02_jr_backend_py"],
+      "evidence_substring": "JWT login, Alembic migrations",
+      "evidence_section": "PROJECTS",
+      "category": "deep_section_project",
+      "distractor_notes": "res_10_sec_eng mentions JWT rotation; res_01_sr_backend_py mentions zero-downtime schema migrations."
+    },
+    {
+      "query_id": "q07",
+      "query": "Staff-level Java engineer experienced with JVM memory tuning and pooled database throughput at high TPS",
+      "relevant_doc_ids": ["res_03_sr_backend_java"],
+      "evidence_substring": "G1 garbage collection and HikariCP",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_stack",
+      "distractor_notes": "res_01_sr_backend_py tunes PgBouncer connection pooling at high RPS instead of JVM/HikariCP."
+    },
+    {
+      "query_id": "q08",
+      "query": "Ensuring reliable event publication from financial database commits to downstream audit streams",
+      "relevant_doc_ids": ["res_03_sr_backend_java"],
+      "evidence_substring": "transactional outbox pattern with Debezium CDC",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_01_sr_backend_py and res_06_data_eng both work with Kafka event ingestion and financial data."
+    },
+    {
+      "query_id": "q09",
+      "query": "Resilient reactive Java microservices with fault-tolerance circuit breakers and retries",
+      "relevant_doc_ids": ["res_03_sr_backend_java"],
+      "evidence_substring": "Resilience4j circuit breakers",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "Second role in res_03; res_06_data_eng mentions circuit breakers in Airflow/Great Expectations."
+    },
+    {
+      "query_id": "q10",
+      "query": "Migrating document splitting from fixed character windows to structure-aware sections to boost retrieval recall",
+      "relevant_doc_ids": ["res_04_ml_rag_eng"],
+      "evidence_substring": "heading-aware semantic sections, lifting Recall@3",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "Directly targets RAG chunking evaluation; res_05_ml_cv_eng handles PDF layout analysis."
+    },
+    {
+      "query_id": "q11",
+      "query": "Deduplicating vector-store embedding calls with content hashing to lower API costs on PostgreSQL",
+      "relevant_doc_ids": ["res_04_ml_rag_eng"],
+      "evidence_substring": "SHA-256 content-hash embedding caching",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_01_sr_backend_py, res_03_sr_backend_java, and res_08_fullstack_node all use PostgreSQL + caching."
+    },
+    {
+      "query_id": "q12",
+      "query": "Benchmarking dense embedding models for retrieval quality and CPU latency, and reranking with cross-encoders",
+      "relevant_doc_ids": ["res_04_ml_rag_eng"],
+      "evidence_substring": "cross-encoder rerankers on curated hard-negative",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "Tests semantic retrieval on second Experience role; res_05_ml_cv_eng mentions ML model evaluation F1/CER."
+    },
+    {
+      "query_id": "q13",
+      "query": "Parsing both digital and scanned PDFs with automatic fallback to optical character recognition",
+      "relevant_doc_ids": ["res_05_ml_cv_eng"],
+      "evidence_substring": "Tesseract OCR fallback triggered by low character density",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_04_ml_rag_eng mentions document ingestion; res_12_qa_sdet mentions PDF upload smoke tests."
+    },
+    {
+      "query_id": "q14",
+      "query": "Optimizing vision deep learning models for lower-cost batched GPU inference serving",
+      "relevant_doc_ids": ["res_05_ml_cv_eng"],
+      "evidence_substring": "ONNX/TensorRT and served batched inference via NVIDIA Triton",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "Distinct CV serving stack versus general ML/RAG serving in res_04."
+    },
+    {
+      "query_id": "q15",
+      "query": "Image preprocessing to straighten and clean mobile document scans and monitor OCR error rates",
+      "relevant_doc_ids": ["res_05_ml_cv_eng"],
+      "evidence_substring": "deskewing, adaptive binarization",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "Second Experience role in res_05."
+    },
+    {
+      "query_id": "q16",
+      "query": "Designing incremental warehouse data transformations and star schemas to cut cloud compute costs",
+      "relevant_doc_ids": ["res_06_data_eng"],
+      "evidence_substring": "180+ incremental dbt models",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_11_data_analyst also queries Snowflake views and SQL reports."
+    },
+    {
+      "query_id": "q17",
+      "query": "Real-time clickstream ingestion pipelines landing streaming data into open lakehouse table formats",
+      "relevant_doc_ids": ["res_06_data_eng"],
+      "evidence_substring": "Apache Iceberg tables",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_01_sr_backend_py and res_03_sr_backend_java both use Kafka for transactional microservices."
+    },
+    {
+      "query_id": "q18",
+      "query": "Enforcing data schema validation in CI pull requests and migrating legacy cron ETL scripts",
+      "relevant_doc_ids": ["res_06_data_eng"],
+      "evidence_substring": "YAML dbt schema contracts",
+      "evidence_section": "PROJECTS",
+      "category": "deep_section_project",
+      "distractor_notes": "res_12_qa_sdet mentions OpenAPI schema contract checks in CI."
+    },
+    {
+      "query_id": "q19",
+      "query": "Frontend React engineer rendering progressive streaming updates from a backend API in real time",
+      "relevant_doc_ids": ["res_07_frontend_react"],
+      "evidence_substring": "Server-Sent Events (SSE) streaming workbench in React",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_04_ml_rag_eng also mentions SSE streaming to React clients (from backend perspective); res_08_fullstack_node uses React."
+    },
+    {
+      "query_id": "q20",
+      "query": "Speeding up single-page web app initial load time and shrinking JavaScript bundle sizes",
+      "relevant_doc_ids": ["res_07_frontend_react"],
+      "evidence_substring": "Largest Contentful Paint from 3.4 s to 1.6 s",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_08_fullstack_node uses React/Next.js and mentions improving ticket-board load time."
+    },
+    {
+      "query_id": "q21",
+      "query": "Building interactive in-browser document viewers that stay fast on long multi-page reports",
+      "relevant_doc_ids": ["res_07_frontend_react"],
+      "evidence_substring": "pdf.js canvas rendering and virtualized lists",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "res_05_ml_cv_eng and res_12_qa_sdet mention PDF processing/uploads."
+    },
+    {
+      "query_id": "q22",
+      "query": "Full-stack TypeScript engineer maintaining a unified GraphQL API layer and typed database ORM",
+      "relevant_doc_ids": ["res_08_fullstack_node"],
+      "evidence_substring": "federated Apollo GraphQL API in Node.js",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_stack",
+      "distractor_notes": "res_07_frontend_react shares TypeScript/React; res_01_sr_backend_py shares PostgreSQL/Redis."
+    },
+    {
+      "query_id": "q23",
+      "query": "Handling payment provider callbacks reliably with idempotent billing retries and workspace access control",
+      "relevant_doc_ids": ["res_08_fullstack_node"],
+      "evidence_substring": "Stripe webhook billing reconciliation",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_01_sr_backend_py mentions webhook delivery workers and idempotent billing writes."
+    },
+    {
+      "query_id": "q24",
+      "query": "Eliminating slow nested API queries using batching loaders and targeted database indexing",
+      "relevant_doc_ids": ["res_08_fullstack_node"],
+      "evidence_substring": "GraphQL dataloader batching",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_stack",
+      "distractor_notes": "res_01_sr_backend_py also mentions composite PostgreSQL indexes."
+    },
+    {
+      "query_id": "q25",
+      "query": "Managing multi-cluster cloud Kubernetes infrastructure with Infrastructure-as-Code and GitOps deployments",
+      "relevant_doc_ids": ["res_09_devops_sre"],
+      "evidence_substring": "Karpenter autoscaling, and ArgoCD GitOps",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_stack",
+      "distractor_notes": "res_01_sr_backend_py and res_03_sr_backend_java both deploy services on Kubernetes/AWS."
+    },
+    {
+      "query_id": "q26",
+      "query": "Unified tracing, logging, and SLO error-budget alerting plus chaos failover drills",
+      "relevant_doc_ids": ["res_09_devops_sre"],
+      "evidence_substring": "Grafana Tempo, Loki, and Prometheus",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_01_sr_backend_py mentions OpenTelemetry, SLOs, and automated failover."
+    },
+    {
+      "query_id": "q27",
+      "query": "Optimizing container builds and CI pipeline caching to cut image size and build wait times",
+      "relevant_doc_ids": ["res_09_devops_sre"],
+      "evidence_substring": "Docker multi-stage image sizes by 68%",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "res_02_jr_backend_py, res_08_fullstack_node, and res_12_qa_sdet all mention Docker/GitHub Actions."
+    },
+    {
+      "query_id": "q28",
+      "query": "Adversarial security testing of internal AI assistants for indirect injection and tenant isolation bugs",
+      "relevant_doc_ids": ["res_10_sec_eng"],
+      "evidence_substring": "indirect prompt injection, cross-tenant data leakage",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_04_ml_rag_eng also mentions RAG and prompt-injection flagging guardrails."
+    },
+    {
+      "query_id": "q29",
+      "query": "Manual API penetration testing for authorization flaws plus triaging static and dynamic security scans",
+      "relevant_doc_ids": ["res_10_sec_eng"],
+      "evidence_substring": "broken object-level authorization (BOLA)",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "Second Experience role in res_10; also checks 'system design' wasn't mangled by guardrails."
+    },
+    {
+      "query_id": "q30",
+      "query": "Cleaning exposed credentials out of Git history and blocking secret commits automatically",
+      "relevant_doc_ids": ["res_10_sec_eng"],
+      "evidence_substring": "git-filter-repo to eliminate leaked API tokens",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "Distinct security hygiene skill; tests whether semantic search pulls deep role bullets."
+    },
+    {
+      "query_id": "q31",
+      "query": "Product analyst running randomized experiments with variance reduction and statistical integrity checks",
+      "relevant_doc_ids": ["res_11_data_analyst"],
+      "evidence_substring": "CUPED variance reduction",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "Statistical experimentation query distinguishing analyst from data engineer (res_06)."
+    },
+    {
+      "query_id": "q32",
+      "query": "Executive BI dashboards tracking weekly user retention cohorts and customer churn segments",
+      "relevant_doc_ids": ["res_11_data_analyst"],
+      "evidence_substring": "Looker and Tableau dashboards tracking weekly retention cohorts",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "Mentions Snowflake views, overlapping res_06_data_eng."
+    },
+    {
+      "query_id": "q33",
+      "query": "Simulation tooling to plan experiment sample sizes, power, and minimum detectable effects",
+      "relevant_doc_ids": ["res_11_data_analyst"],
+      "evidence_substring": "minimum detectable effect",
+      "evidence_section": "PROJECTS",
+      "category": "deep_section_project",
+      "distractor_notes": "Buried in PROJECTS section of res_11."
+    },
+    {
+      "query_id": "q34",
+      "query": "End-to-end browser test automation engineered to avoid flaky CI failures and speed up debugging",
+      "relevant_doc_ids": ["res_12_qa_sdet"],
+      "evidence_substring": "Playwright E2E regression suites with isolated fixtures",
+      "evidence_section": "EXPERIENCE",
+      "category": "near_miss_domain",
+      "distractor_notes": "res_07_frontend_react mentions Vitest and visual regression snapshots."
+    },
+    {
+      "query_id": "q35",
+      "query": "Simulating thousands of concurrent users in load tests to expose database bottlenecks pre-launch",
+      "relevant_doc_ids": ["res_12_qa_sdet"],
+      "evidence_substring": "5,000 concurrent virtual users",
+      "evidence_section": "EXPERIENCE",
+      "category": "semantic_paraphrase",
+      "distractor_notes": "res_01_sr_backend_py mentions load-test readiness drills and PgBouncer connection pooling."
+    },
+    {
+      "query_id": "q36",
+      "query": "Automated API contract and error-code testing plus concurrency checks for safe POST retries",
+      "relevant_doc_ids": ["res_12_qa_sdet"],
+      "evidence_substring": "error-status contracts (404, 409, 422, 502)",
+      "evidence_section": "EXPERIENCE",
+      "category": "deep_section_role",
+      "distractor_notes": "Second Experience role in res_12; overlaps idempotency keywords with res_01 and res_08."
+    }
+  ]
+}

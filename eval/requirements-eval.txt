@@ -1,0 +1,7 @@
+# Optional CPU-only evaluation dependencies for eval/run_rag_ablation.py.
+# Install PyTorch CPU wheels first to avoid downloading multi-GB CUDA packages:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch>=2.2.0
+#   pip install -r eval/requirements-eval.txt
+numpy>=1.26.0
+sentence-transformers>=3.0.0
+torch>=2.2.0

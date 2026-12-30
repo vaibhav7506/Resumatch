@@ -27,6 +27,7 @@
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [API usage](#api-usage)
+- [RAG benchmark](#rag-benchmark)
 - [Roadmap](#roadmap)
 - [Connect](#connect)
 
@@ -196,6 +197,13 @@ curl -X POST "http://localhost:8000/analyze/stream" \
 ```
 
 This streams each pipeline node's output as it completes (parse → retrieve → score → suggest) via Server-Sent Events, so a frontend can render progress in real time instead of waiting on one long request.
+
+## RAG benchmark
+
+A reproducible, CPU-only 2x2 RAG ablation comparing chunking strategy (`fixed_sliding_window` from `app/db/vectorstore.py` vs. `section_heading_aware`) and two local Hugging Face embedding models (`sentence-transformers/all-MiniLM-L6-v2` vs. `BAAI/bge-small-en-v1.5`) lives under [`eval/`](eval/) with full results and failure analysis in [`BENCHMARK.md`](BENCHMARK.md).
+
+- **Winner (evidence-grounded chunk retrieval, 36 synthetic self-labeled pairs):** `fixed_sliding_window` × `all-MiniLM-L6-v2` — `Recall@1 = 0.6944`, `Recall@3 = 0.8889`, `Recall@5 = 0.9444`, `MRR = 0.8072`, `40.32 ms` median / `51.01 ms` p95 on CPU, `$0.00` API cost.
+- **Note:** Because no `VOYAGE_API_KEY` is configured locally, the ablation evaluates open-source CPU models using in-memory cosine similarity rather than `voyage-3` / `pgvector`. See [`BENCHMARK.md`](BENCHMARK.md) for the full 2x2 table, failure examples, caveats, and reproduction steps.
 
 ## Roadmap
 
